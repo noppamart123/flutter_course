@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_course/week4/basic.dart';
 
 void main() {
   runApp(MaterialApp(home:
-  Scaffold(
-    appBar: AppBar(title: Text('My first app'),),
-    body: Text('Hello world'),
-    floatingActionButton: FloatingActionButton(onPressed: null, child: Text('Click'),),
-  )
+    Basic()
     ));
 }
