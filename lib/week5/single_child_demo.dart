@@ -8,15 +8,8 @@ class SingleChildDemo extends StatelessWidget {
     return Scaffold(
       // appBar: AppBar(),
       body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.all(16),
-          padding: EdgeInsets.all(16),
-          color: Colors.amber,
-          width: 150,
-          height: 50,
-          alignment: Alignment.center,
-          child: Text('Single child'),
-        ),
+        // Align is (x,y) -1<=y<=1 and (0,0) is at the parent's center
+        child: Align(alignment: Alignment(0, -1), child: Text('Single child')),
       ),
     );
   }
