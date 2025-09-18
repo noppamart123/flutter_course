@@ -9,30 +9,39 @@ class TimerDemo extends StatefulWidget {
 }
 
 class _TimerDemoState extends State<TimerDemo> {
-  String message = 'start';
+  // String message = 'start';
+  int count = 5;
 
 @override
   void initState() {
    super.initState();
-   // create a coutedown timer
+   // create a count timer
   //   Timer(Duration(seconds: 3), () {
   //     setState(() {
   //       message = 'stop';
   //     });
   //   });
-  Future.delayed(Duration(seconds: 3), () {
+  // Future.delayed(Duration(seconds: 3), () {
+  //   setState(() {
+  //     message = 'stop';
+  //   });
+  // }
+  // );
+  Timer.periodic(Duration(seconds: 1), (timer) {
     setState(() {
-      message = 'stop';
+      count--;
+      if(count == 0) {
+        timer.cancel();
+      }
     });
-  }
-  );
+  });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(child: Align(alignment: Alignment.topCenter,
-      child: Text(message, style: TextStyle(fontSize: 22),),)),
+      child: Text(count.toString(), style: TextStyle(fontSize: 22),),)),
     );
   }
 }
