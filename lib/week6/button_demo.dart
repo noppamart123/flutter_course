@@ -62,6 +62,7 @@ class ButtonDemo extends StatelessWidget {
         child: Column(
           children: [
            createIconButton(),
+           creatButtons(),
           ],
         ),
       ),
